@@ -20,7 +20,7 @@
 Name:             kmod-%{pkg}
 Version:          4.18
 Release:          6%{?dist}
-Summary:          SiS SATA Controller (%{pkg}) driver
+Summary:          SiS P/SATA Controller (pata_sis and %{pkg}) driver
 
 License:          GPLv2
 URL:              https://www.kernel.org/
@@ -59,7 +59,7 @@ Provides:         kmod-pata_sis = %{?epoch:%{epoch}:}%{version}-%{release}
 
 
 %description
-This driver supports SiS SATA controllers.
+This driver supports SiS P/SATA controllers.
 
 
 %prep
