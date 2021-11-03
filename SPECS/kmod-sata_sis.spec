@@ -19,7 +19,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18
-Release:          5%{?dist}
+Release:          6%{?dist}
 Summary:          SiS SATA Controller (%{pkg}) driver
 
 License:          GPLv2
