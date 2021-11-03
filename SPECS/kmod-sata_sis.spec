@@ -55,6 +55,8 @@ Requires(postun): %{_sbindir}/depmod
 Requires(post):   %{_sbindir}/weak-modules
 Requires(postun): %{_sbindir}/weak-modules
 
+Provides:         kmod-pata_sis = %{?epoch:%{epoch}:}%{version}-%{release}
+
 
 %description
 This driver supports SiS SATA controllers.
@@ -71,9 +73,10 @@ popd
 
 
 %install
-%{__install} -D -t %{buildroot}/lib/modules/%{kernel_version}.%{_arch}/extra/drivers/ata src/%{pkg}.ko
+%{__install} -D -t %{buildroot}/lib/modules/%{kernel_version}.%{_arch}/extra/drivers/ata src/%{pkg}.ko src/pata_sis.ko
 %{__install} -d %{buildroot}/%{_sysconfdir}/dracut.conf.d/
 echo "add_drivers+=\" %{pkg} \"" > %{buildroot}/%{_sysconfdir}/dracut.conf.d/%{pkg}.conf
+echo "add_drivers+=\" pata_sis \"" > %{buildroot}/%{_sysconfdir}/dracut.conf.d/pata_sis.conf
 
 # Make .ko objects temporarily executable for automatic stripping
 find %{buildroot}/lib/modules -type f -name \*.ko -exec chmod u+x \{\} \+
@@ -86,6 +89,7 @@ find %{buildroot}/lib/modules -type f -name \*.ko -exec chmod u+x \{\} \+
 %post
 mkdir -p %{_localstatedir}/lib/rpm-state/sig-kmods
 printf '%s\n' "/lib/modules/%{kernel_version}.%{_arch}/extra/drivers/ata/%{pkg}.ko.xz" >> %{_localstatedir}/lib/rpm-state/sig-kmods/weak-modules-add
+printf '%s\n' "/lib/modules/%{kernel_version}.%{_arch}/extra/drivers/ata/pata_sis.ko.xz" >> %{_localstatedir}/lib/rpm-state/sig-kmods/weak-modules-add
 
 
 %preun
@@ -123,9 +127,13 @@ fi
 /lib/modules/%{kernel_version}.%{_arch}
 %license COPYING
 %config(noreplace) %{_sysconfdir}/dracut.conf.d/%{pkg}.conf
+%config(noreplace) %{_sysconfdir}/dracut.conf.d/pata_sis.conf
 
 
 %changelog
+* Wed Nov 03 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18-6
+- Add contents of package pata_sis
+
 * Tue Sep 28 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18-5
 - Convert to kABI tracking kmod package (kernel >= 4.18.0-315.el8)
 
