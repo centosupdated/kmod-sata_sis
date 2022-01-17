@@ -2,7 +2,7 @@
 
 %global driver_version 4.18.0-80.el8
 
-%global kernel_version 4.18.0-348.el8
+%global kernel_version 4.18.0-358.el8
 
 %global _use_internal_dependency_generator 0
 %global __find_requires /usr/lib/rpm/redhat/find-requires
@@ -21,7 +21,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18.0.80
-Release:          1%{?dist}
+Release:          2%{?dist}
 Summary:          SiS P/SATA Controller (pata_sis and %{pkg}) driver
 
 License:          GPLv2
@@ -133,6 +133,9 @@ fi
 
 
 %changelog
+* Mon Jan 17 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.80-2
+- Rebuild for 4.18.0-358.el8
+
 * Wed Jan 12 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.80-1
 - Switch to EL kernel source and versioning
 - kABI tracking kmod package (kernel >= 4.18.0-348.el8)
