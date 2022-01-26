@@ -21,7 +21,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18.0.80
-Release:          3%{?dist}
+Release:          4%{?dist}
 Summary:          SiS P/SATA Controller (pata_sis and %{pkg}) driver
 
 License:          GPLv2 and GPLv2+
@@ -76,9 +76,6 @@ popd
 
 %install
 %{__install} -D -t %{buildroot}/lib/modules/%{kernel_version}.%{_arch}/extra/drivers/ata src/%{pkg}.ko src/pata_sis.ko
-%{__install} -d %{buildroot}/%{_sysconfdir}/dracut.conf.d/
-echo "add_drivers+=\" %{pkg} \"" > %{buildroot}/%{_sysconfdir}/dracut.conf.d/%{pkg}.conf
-echo "add_drivers+=\" pata_sis \"" > %{buildroot}/%{_sysconfdir}/dracut.conf.d/pata_sis.conf
 
 # Make .ko objects temporarily executable for automatic stripping
 find %{buildroot}/lib/modules -type f -name \*.ko -exec chmod u+x \{\} \+
@@ -128,11 +125,12 @@ fi
 %defattr(644,root,root,755)
 /lib/modules/%{kernel_version}.%{_arch}
 %license LICENSES
-%config(noreplace) %{_sysconfdir}/dracut.conf.d/%{pkg}.conf
-%config(noreplace) %{_sysconfdir}/dracut.conf.d/pata_sis.conf
 
 
 %changelog
+* Wed Jan 26 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18.0.80-4
+- Drop dracut conf
+
 * Sat Jan 22 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18.0.80-3
 - Enable ppc64le
 
